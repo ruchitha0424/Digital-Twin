@@ -1,0 +1,27 @@
+graph TD
+    subgraph Patient User Interface
+        A[User Input Form] --> B[Clinical Vitals Array]
+        A --> C[Context Reference Data]
+    end
+
+    subgraph Backend FastAPI Service
+        B --> D[Predictor Service: split_input]
+        C --> E[Context Processing Engine]
+        D --> F[Engineered Feature Builder: BMI, PP, MAP]
+        F --> G[Tuned Random Forest Model]
+        G --> H[Risk Probability & Category]
+        F --> I[TreeSHAP Attribution Engine]
+        I --> J[Local Feature Importance]
+    end
+
+    subgraph 3D Visualization & State
+        H --> K[Digital Twin State Object]
+        J --> K
+        E --> K
+        K --> L[Blender Headless GLB Exporter]
+        L --> M[React-Three-Fiber WebGL Viewer]
+    end
+
+    subgraph Research Guardrail
+        C -.-|Context Isolated| G
+    end

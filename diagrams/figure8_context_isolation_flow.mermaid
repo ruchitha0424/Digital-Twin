@@ -1,0 +1,40 @@
+graph LR
+    subgraph Raw User Input Payload
+        IN1[age_years, gender, height, weight]
+        IN2[ap_hi, ap_lo, cholesterol, gluc]
+        IN3[smoke, alco, active]
+        CTX1[recent_surgery: bool]
+        CTX2[procedure_date: ISO date]
+        CTX3[on_treatment: bool]
+        CTX4[treatment_notes: string]
+    end
+
+    subgraph Splitter & Sanitizer Layer
+        SPLIT[prediction_service.split_input]
+    end
+
+    subgraph ML Model Input Vector X
+        FEAT[11 Raw Features + 3 Engineered Features]
+        RF[Tuned Random Forest Model]
+        PROB[Predicted Risk Probability & Category]
+    end
+
+    subgraph Display & Visualization Layer
+        PANEL[Dashboard Context Cards & 3D Info Panel]
+    end
+
+    IN1 & IN2 & IN3 --> SPLIT
+    CTX1 & CTX2 & CTX3 & CTX4 --> SPLIT
+
+    SPLIT -->|Model Fields Only| FEAT
+    FEAT --> RF --> PROB
+
+    SPLIT -->|Context Fields Only| PANEL
+    PROB --> PANEL
+
+    style CTX1 fill:#f97316,stroke:#ea580c,color:#fff
+    style CTX2 fill:#f97316,stroke:#ea580c,color:#fff
+    style CTX3 fill:#f97316,stroke:#ea580c,color:#fff
+    style CTX4 fill:#f97316,stroke:#ea580c,color:#fff
+    style RF fill:#0284c7,stroke:#0369a1,color:#fff
+    style PANEL fill:#059669,stroke:#047857,color:#fff

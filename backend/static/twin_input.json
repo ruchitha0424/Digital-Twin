@@ -1,0 +1,53 @@
+{
+  "risk_probability": 0.6675,
+  "risk_percentage": 66.75,
+  "risk_category": "At Risk",
+  "engineered_features": {
+    "bmi": 28.39,
+    "pulse_pressure": 52,
+    "map": 107.33,
+    "pulsatility_index": 0.3662,
+    "bsa": 2.003,
+    "metabolic_syndrome": 2,
+    "aha_stage": 3
+  },
+  "context": {
+    "recent_surgery": true,
+    "procedure_date": "2026-08-15",
+    "on_treatment": true,
+    "treatment_notes": "Post-PCI Stenting, Statin Therapy",
+    "days_since_procedure": 97
+  },
+  "top_positive_features": [
+    {
+      "feature": "ap_hi",
+      "shap_value": 0.086
+    },
+    {
+      "feature": "cholesterol",
+      "shap_value": 0.06
+    },
+    {
+      "feature": "ap_lo",
+      "shap_value": 0.05
+    },
+    {
+      "feature": "bmi",
+      "shap_value": 0.0271
+    },
+    {
+      "feature": "age_years",
+      "shap_value": 0.024
+    }
+  ],
+  "top_negative_features": [
+    {
+      "feature": "active",
+      "shap_value": -0.05
+    }
+  ],
+  "model_used": "Tuned Random Forest",
+  "timestamp": "2026-11-20T11:46:10.686397+00:00",
+  "simulation_state": "baseline",
+  "disclaimer": "This tool provides a general, lifestyle-factor-based cardiovascular risk estimate. It is not validated for postoperative monitoring, complication detection, or assessment of recovery following cardiac surgery or treatment, and does not replace clinical follow-up. Any information about recent surgery or treatment entered by the user is shown for personal context only and is not used by the underlying prediction model."
+}
